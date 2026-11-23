@@ -1,0 +1,1296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Health Travel — Your health. Wherever you go.</title>
+<meta name="description" content="Health Travel is a digital health passport concept designed to help you organize your medical information and documents before travelling. Help us shape it.">
+<meta property="og:title" content="Health Travel — Your health. Wherever you go.">
+<meta property="og:description" content="A digital health passport concept for people who travel with health needs. Help us shape it.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#173B55">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23173B55'/%3E%3Cpath d='M16 7c-4 0-7 3-7 7 0 5 7 11 7 11s7-6 7-11c0-4-3-7-7-7z' fill='%232A9D9A'/%3E%3Cpath d='M16 11v6M13 14h6' stroke='%23fff' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+
+<style>
+/* =========================================================
+   HEALTH TRAVEL · Landing page
+   Tokens
+   ========================================================= */
+:root{
+  --navy:#173B55;
+  --navy-90:#1f4865;
+  --navy-70:#4a6478;
+  --navy-50:#7c8f9e;
+  --teal:#2A9D9A;
+  --teal-dark:#21807d;
+  --teal-10:#d7ecea;
+  --mint:#E8F3F1;
+  --white:#F6F7F5;
+  --paper:#ffffff;
+  --line:rgba(23,59,85,.10);
+  --line-strong:rgba(23,59,85,.18);
+  --shadow-sm:0 1px 2px rgba(23,59,85,.06),0 2px 8px rgba(23,59,85,.05);
+  --shadow-md:0 2px 6px rgba(23,59,85,.06),0 12px 32px rgba(23,59,85,.10);
+  --shadow-lg:0 4px 12px rgba(23,59,85,.08),0 30px 70px rgba(23,59,85,.18);
+  --radius:20px;
+  --radius-sm:12px;
+  --sans:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --serif:'Instrument Serif',Georgia,serif;
+  --container:1180px;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;font-family:var(--sans);color:var(--navy);background:var(--white);
+  font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--teal);outline-offset:3px;border-radius:6px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
+.skip{position:absolute;left:-999px;top:12px;background:var(--navy);color:#fff;padding:10px 16px;border-radius:10px;z-index:100}
+.skip:focus{left:12px}
+
+.container{width:100%;max-width:var(--container);margin:0 auto;padding:0 20px}
+@media(min-width:768px){.container{padding:0 32px}}
+
+/* Type */
+h1,h2,h3,h4{margin:0;font-weight:700;letter-spacing:-.025em;line-height:1.1}
+.display{font-size:clamp(2.6rem,7.2vw,4.9rem);font-weight:700;letter-spacing:-.04em;line-height:1.02}
+.display em,.h2 em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.01em;color:var(--teal)}
+.h2{font-size:clamp(2rem,4.6vw,3.15rem);letter-spacing:-.035em;line-height:1.08}
+.lead{font-size:clamp(1.08rem,1.6vw,1.25rem);color:var(--navy-70);line-height:1.6}
+p{margin:0}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;font-size:.78rem;font-weight:700;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--teal-dark);
+}
+.eyebrow::before{content:"";width:18px;height:2px;background:var(--teal);border-radius:2px}
+
+/* Buttons */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  padding:15px 24px;border-radius:999px;font-weight:700;font-size:1rem;text-decoration:none;
+  border:1.5px solid transparent;cursor:pointer;transition:transform .25s var(--ease),background .25s,box-shadow .25s,border-color .25s,color .25s;
+  white-space:nowrap;
+}
+.btn svg{width:18px;height:18px;transition:transform .25s var(--ease)}
+.btn:hover svg{transform:translateX(3px)}
+.btn-primary{background:var(--teal);color:#fff;box-shadow:0 6px 18px rgba(42,157,154,.32)}
+.btn-primary:hover{background:var(--teal-dark);transform:translateY(-1px);box-shadow:0 10px 26px rgba(42,157,154,.38)}
+.btn-ghost{background:transparent;color:var(--navy);border-color:var(--line-strong)}
+.btn-ghost:hover{border-color:var(--navy);background:rgba(23,59,85,.03)}
+.btn-navy{background:var(--navy);color:#fff}
+.btn-navy:hover{background:var(--navy-90);transform:translateY(-1px)}
+.btn-sm{padding:10px 18px;font-size:.92rem}
+.btn[disabled]{opacity:.5;cursor:not-allowed;transform:none!important}
+
+/* =========================================================
+   NAV
+   ========================================================= */
+.nav{
+  position:sticky;top:0;z-index:50;background:rgba(246,247,245,.82);
+  backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);
+  border-bottom:1px solid transparent;transition:border-color .3s,background .3s;
+}
+.nav.scrolled{border-bottom-color:var(--line)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
+.logo{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:1.08rem;letter-spacing:-.02em}
+.logo-mark{width:32px;height:32px;flex:none}
+.nav-links{display:none;gap:30px;list-style:none;margin:0;padding:0}
+.nav-links a{text-decoration:none;font-size:.94rem;font-weight:600;color:var(--navy-70);transition:color .2s}
+.nav-links a:hover{color:var(--navy)}
+@media(min-width:960px){.nav-links{display:flex}}
+
+/* =========================================================
+   HERO
+   ========================================================= */
+.hero{position:relative;overflow:hidden;padding:40px 0 72px}
+@media(min-width:960px){.hero{padding:72px 0 110px}}
+.hero::before{
+  content:"";position:absolute;inset:auto -20% -40% 35%;height:110%;
+  background:radial-gradient(closest-side,rgba(42,157,154,.16),transparent 70%);pointer-events:none;
+}
+.hero-grid{display:grid;gap:56px;align-items:center;position:relative}
+@media(min-width:960px){.hero-grid{grid-template-columns:1.05fr .95fr;gap:40px}}
+.concept-pill{
+  display:inline-flex;align-items:center;gap:10px;padding:7px 14px 7px 8px;border-radius:999px;
+  background:var(--paper);border:1px solid var(--line);font-size:.84rem;font-weight:600;color:var(--navy-70);
+  box-shadow:var(--shadow-sm);margin-bottom:28px;text-decoration:none;
+}
+.concept-pill b{background:var(--mint);color:var(--teal-dark);padding:3px 9px;border-radius:999px;font-size:.74rem;letter-spacing:.04em;text-transform:uppercase}
+.hero h1{margin-bottom:22px}
+.hero .sub{font-size:clamp(1.2rem,2.1vw,1.5rem);font-weight:600;color:var(--navy);letter-spacing:-.015em;line-height:1.35;margin-bottom:16px;max-width:30ch}
+.hero .lead{max-width:50ch;margin-bottom:34px}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px}
+@media(max-width:520px){.cta-row .btn{width:100%}}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:34px;font-size:.88rem;color:var(--navy-70);font-weight:500}
+.hero-meta span{display:inline-flex;align-items:center;gap:8px}
+.hero-meta svg{width:16px;height:16px;color:var(--teal)}
+
+/* Hero visual */
+.hero-visual{position:relative;min-height:560px;display:flex;justify-content:center;align-items:center}
+.hero-scene{
+  position:absolute;inset:6% 2% 4% 2%;border-radius:36px;overflow:hidden;
+  background:
+    radial-gradient(120% 80% at 80% 10%,#fff8ec 0%,transparent 55%),
+    linear-gradient(160deg,#dcebe8 0%,#cfe3df 45%,#bcd6d2 100%);
+}
+.hero-scene svg{position:absolute;inset:0;width:100%;height:100%}
+.float{position:absolute;background:var(--paper);border-radius:16px;box-shadow:var(--shadow-md);padding:12px 14px;display:flex;align-items:center;gap:11px;font-size:.8rem;z-index:3}
+.float .ic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;flex:none}
+.float .ic svg{width:18px;height:18px}
+.float strong{display:block;font-size:.84rem;line-height:1.2}
+.float small{color:var(--navy-50);font-size:.74rem}
+.float-1{left:0;top:44%;animation:bob 6s ease-in-out infinite}
+.float-2{right:0;bottom:14%;animation:bob 7s ease-in-out -2s infinite}
+@media(max-width:520px){.float-1{left:-4px;top:40%}.float-2{right:-4px;bottom:6%}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+
+/* =========================================================
+   PHONE MOCKUP (shared app UI)
+   ========================================================= */
+.phone{
+  position:relative;z-index:2;width:276px;aspect-ratio:9/19;border-radius:44px;padding:10px;
+  background:linear-gradient(145deg,#2c3a45,#0f1a22);box-shadow:var(--shadow-lg),inset 0 0 0 1.5px rgba(255,255,255,.08);
+  flex:none;
+}
+.phone::before{content:"";position:absolute;top:19px;left:50%;transform:translateX(-50%);width:84px;height:24px;border-radius:20px;background:#0b1117;z-index:3}
+.screen{position:relative;width:100%;height:100%;border-radius:35px;overflow:hidden;background:var(--white);font-size:11px;line-height:1.4;color:var(--navy)}
+.status{display:flex;justify-content:space-between;align-items:center;padding:16px 24px 0;font-size:10.5px;font-weight:700;height:44px}
+.status i{display:inline-flex;gap:4px;align-items:center}
+.status i::before{content:"";width:15px;height:8px;border:1.4px solid currentColor;border-radius:3px}
+.app{padding:12px 16px 16px;display:flex;flex-direction:column;gap:10px;height:calc(100% - 44px)}
+.app-top{display:flex;justify-content:space-between;align-items:center}
+.app-top .hello{font-size:10px;color:var(--navy-50);font-weight:600}
+.app-title{font-size:17px;font-weight:800;letter-spacing:-.02em;line-height:1.15}
+.avatar{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#f3c9a8,#d99a78);border:2px solid #fff;box-shadow:var(--shadow-sm)}
+.card{background:var(--paper);border-radius:14px;padding:11px 12px;box-shadow:0 1px 2px rgba(23,59,85,.05);border:1px solid var(--line)}
+.trip{background:var(--navy);color:#fff;border:none;padding:13px 14px;position:relative;overflow:hidden}
+.trip::after{content:"";position:absolute;right:-30px;top:-30px;width:110px;height:110px;border-radius:50%;border:16px solid rgba(42,157,154,.35)}
+.trip small{opacity:.7;font-size:9.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.trip .route{display:flex;align-items:center;gap:8px;font-size:16px;font-weight:800;margin:3px 0 8px;letter-spacing:-.01em}
+.trip .route span{flex:1;height:1px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.5) 0 3px,transparent 3px 6px)}
+.progress{height:5px;border-radius:5px;background:rgba(255,255,255,.18);overflow:hidden}
+.progress b{display:block;height:100%;background:var(--teal);border-radius:5px}
+.trip .pmeta{display:flex;justify-content:space-between;font-size:9.5px;margin-top:6px;opacity:.85}
+.row{display:flex;align-items:center;gap:10px}
+.row + .row{margin-top:9px;padding-top:9px;border-top:1px solid var(--line)}
+.ico{width:26px;height:26px;border-radius:8px;background:var(--mint);color:var(--teal-dark);display:grid;place-items:center;flex:none}
+.ico svg{width:14px;height:14px}
+.row .t{flex:1;min-width:0}
+.row .t b{display:block;font-size:11px;font-weight:700}
+.row .t span{display:block;font-size:9.5px;color:var(--navy-50);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.check{width:18px;height:18px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;flex:none}
+.check svg{width:10px;height:10px}
+.check.todo{background:transparent;border:1.5px dashed var(--navy-50)}
+.label{font-size:9.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--navy-50);margin:2px 2px -2px}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.chip{padding:4px 8px;border-radius:999px;background:var(--mint);color:var(--teal-dark);font-size:9.5px;font-weight:700}
+.chip.warn{background:#fdf0e6;color:#a65a1f}
+.tabbar{margin-top:auto;display:flex;justify-content:space-around;padding:9px 4px 2px;border-top:1px solid var(--line)}
+.tabbar span{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:8.5px;font-weight:700;color:var(--navy-50)}
+.tabbar span.on{color:var(--teal)}
+.tabbar svg{width:16px;height:16px}
+.toggle{width:28px;height:16px;border-radius:10px;background:var(--teal);position:relative;flex:none}
+.toggle::after{content:"";position:absolute;right:2px;top:2px;width:12px;height:12px;border-radius:50%;background:#fff}
+.toggle.off{background:#cdd6dc}
+.toggle.off::after{right:auto;left:2px}
+.qr{width:112px;height:112px;margin:0 auto;padding:8px;background:#fff;border-radius:12px;border:1px solid var(--line)}
+.qr svg{width:100%;height:100%}
+.app-btn{background:var(--teal);color:#fff;text-align:center;padding:10px;border-radius:11px;font-weight:800;font-size:11px}
+.concept-tag{position:absolute;bottom:-34px;left:50%;transform:translateX(-50%);font-size:.74rem;font-weight:600;color:var(--navy-50);white-space:nowrap;letter-spacing:.02em}
+
+/* =========================================================
+   SECTIONS
+   ========================================================= */
+section{scroll-margin-top:72px}
+.section{padding:88px 0}
+@media(min-width:960px){.section{padding:128px 0}}
+.section-head{max-width:720px;margin-bottom:56px}
+.section-head .eyebrow{margin-bottom:18px}
+.section-head .h2{margin-bottom:20px}
+.center{text-align:center;margin-left:auto;margin-right:auto}
+
+/* Challenge */
+.challenge{background:var(--paper)}
+.challenge-grid{display:grid;gap:20px}
+@media(min-width:860px){.challenge-grid{grid-template-columns:repeat(3,1fr);gap:24px}}
+.ch-card{border-radius:var(--radius);background:var(--white);border:1px solid var(--line);overflow:hidden;transition:transform .35s var(--ease),box-shadow .35s}
+.ch-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-md)}
+.ch-visual{height:210px;position:relative;background:var(--mint);overflow:hidden}
+.ch-body{padding:24px 24px 28px}
+.ch-body .num{font-size:.78rem;font-weight:700;color:var(--teal-dark);letter-spacing:.1em;margin-bottom:10px;display:block}
+.ch-body h3{font-size:1.28rem;margin-bottom:10px}
+.ch-body p{color:var(--navy-70);font-size:.98rem}
+
+/* vignette: scattered docs */
+.doc{position:absolute;width:104px;height:132px;background:#fff;border-radius:8px;box-shadow:var(--shadow-md);padding:12px 11px}
+.doc i{display:block;height:5px;border-radius:3px;background:#dfe7ec;margin-bottom:7px}
+.doc i:first-child{width:55%;height:7px;background:var(--navy);opacity:.75;margin-bottom:11px}
+.doc i.s{width:70%}.doc i.xs{width:40%}
+.doc .tag{position:absolute;bottom:10px;left:11px;font-size:9px;font-weight:700;color:var(--teal-dark);background:var(--mint);padding:2px 7px;border-radius:999px}
+.ch-card:hover .d1{transform:rotate(-14deg) translate(-6px,-2px)}
+.ch-card:hover .d3{transform:rotate(12deg) translate(6px,-2px)}
+.d1,.d2,.d3{transition:transform .5s var(--ease)}
+.mail{position:absolute;right:22px;top:22px;background:#fff;border-radius:10px;box-shadow:var(--shadow-sm);padding:7px 10px;font-size:10px;font-weight:700;display:flex;gap:6px;align-items:center}
+.mail::before{content:"";width:7px;height:7px;border-radius:50%;background:#e07a3f}
+
+/* vignette: pill organizer */
+.organizer{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:grid;grid-template-columns:repeat(7,1fr);gap:6px;padding:12px;background:#fff;border-radius:16px;box-shadow:var(--shadow-md)}
+.organizer div{width:30px;height:44px;border-radius:8px;background:var(--mint);display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:5px 0}
+.organizer div b{font-size:8px;color:var(--navy-50);font-weight:700}
+.organizer div i{width:11px;height:11px;border-radius:50%;background:var(--teal)}
+.organizer div i.o{background:#f2b66d}
+.organizer div.done{background:#f0f3f4}.organizer div.done i{opacity:.25}
+.pen{position:absolute;right:28px;bottom:22px;width:22px;height:78px;border-radius:11px;background:linear-gradient(90deg,#fff,#e8eef1);box-shadow:var(--shadow-sm);transform:rotate(24deg)}
+.pen::after{content:"";position:absolute;top:10px;left:5px;width:12px;height:22px;border-radius:4px;background:var(--teal);opacity:.6}
+.timez{position:absolute;left:20px;bottom:20px;background:var(--navy);color:#fff;font-size:10px;font-weight:700;padding:6px 10px;border-radius:999px}
+
+/* vignette: info access */
+.mini-phone{position:absolute;left:50%;bottom:-40px;transform:translateX(-50%);width:150px;height:220px;border-radius:26px;background:#14212b;padding:6px}
+.mini-phone .s{width:100%;height:100%;border-radius:21px;background:var(--white);padding:22px 10px 10px}
+.search{height:24px;border-radius:8px;background:#fff;border:1px solid var(--line);display:flex;align-items:center;gap:6px;padding:0 8px;font-size:9px;color:var(--navy-50);margin-bottom:8px}
+.search::before{content:"";width:8px;height:8px;border:1.5px solid var(--navy-50);border-radius:50%}
+.blank{height:9px;border-radius:4px;background:#e4eaee;margin-bottom:6px}
+.pin{position:absolute;top:22px;left:24px;background:#fff;border-radius:12px;box-shadow:var(--shadow-sm);padding:7px 10px;font-size:10px;font-weight:700;display:flex;gap:6px;align-items:center}
+.pin svg{width:13px;height:13px;color:var(--teal)}
+.qmark{position:absolute;right:26px;top:40px;width:38px;height:38px;border-radius:50%;background:#fff;box-shadow:var(--shadow-sm);display:grid;place-items:center;font-weight:800;color:var(--navy);font-size:1.1rem}
+
+.reassure{margin-top:40px;display:flex;gap:14px;align-items:flex-start;padding:20px 22px;border-radius:var(--radius-sm);background:var(--mint);color:var(--navy);font-weight:500;max-width:760px}
+.reassure svg{width:22px;height:22px;color:var(--teal-dark);flex:none;margin-top:2px}
+
+/* Solution */
+.solution-grid{display:grid;gap:56px;align-items:center}
+@media(min-width:960px){.solution-grid{grid-template-columns:.9fr 1.1fr;gap:80px}}
+.sol-visual{position:relative;display:flex;justify-content:center;padding:30px 0 50px}
+.sol-visual::before{content:"";position:absolute;inset:0 6%;border-radius:40px;background:linear-gradient(170deg,var(--mint),#d4e9e5)}
+.sol-visual .phone{transform:rotate(-3deg)}
+.benefits{display:grid;gap:14px;margin-top:36px}
+.benefit{display:grid;grid-template-columns:auto 1fr;gap:18px;padding:22px;border-radius:var(--radius);background:var(--paper);border:1px solid var(--line);transition:border-color .3s,box-shadow .3s,transform .3s var(--ease)}
+.benefit:hover{border-color:rgba(42,157,154,.45);box-shadow:var(--shadow-sm);transform:translateX(4px)}
+.benefit .bi{width:48px;height:48px;border-radius:14px;background:var(--navy);color:#fff;display:grid;place-items:center}
+.benefit .bi svg{width:22px;height:22px}
+.benefit:nth-child(2) .bi{background:var(--teal)}
+.benefit:nth-child(3) .bi{background:var(--mint);color:var(--teal-dark)}
+.benefit h3{font-size:.8rem;letter-spacing:.14em;color:var(--teal-dark);margin-bottom:6px}
+.benefit p{font-size:1.06rem;font-weight:600;line-height:1.45}
+
+/* How it works */
+.how{background:var(--navy);color:#fff;position:relative;overflow:hidden}
+.how::before{content:"";position:absolute;width:700px;height:700px;border-radius:50%;right:-260px;top:-260px;border:90px solid rgba(42,157,154,.12)}
+.how .eyebrow{color:#7fd3cf}.how .eyebrow::before{background:#7fd3cf}
+.how .lead{color:rgba(255,255,255,.72)}
+.how .h2 em{color:#7fd3cf}
+.steps{display:grid;gap:72px;position:relative}
+@media(min-width:960px){.steps{grid-template-columns:repeat(3,1fr);gap:32px}}
+.step{display:flex;flex-direction:column;align-items:center;text-align:center}
+.step .phone{width:252px;margin-bottom:58px;box-shadow:0 30px 70px rgba(0,0,0,.35),inset 0 0 0 1.5px rgba(255,255,255,.1)}
+.step .concept-tag{color:rgba(255,255,255,.5)}
+.step-n{font-family:var(--serif);font-style:italic;font-size:2.4rem;line-height:1;color:#7fd3cf;margin-bottom:10px}
+.step h3{font-size:1.4rem;margin-bottom:10px}
+.step p{color:rgba(255,255,255,.72);max-width:32ch}
+.how-note{margin-top:72px;text-align:center;font-size:.9rem;color:rgba(255,255,255,.6);display:flex;justify-content:center;gap:10px;align-items:center;flex-wrap:wrap}
+.how-note b{color:#fff;font-weight:600}
+
+/* Who */
+.who-grid{display:grid;gap:18px}
+@media(min-width:640px){.who-grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1060px){.who-grid{grid-template-columns:repeat(4,1fr)}}
+.who-card{border-radius:var(--radius);background:var(--paper);border:1px solid var(--line);overflow:hidden;display:flex;flex-direction:column;transition:transform .35s var(--ease),box-shadow .35s}
+.who-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-md)}
+.who-img{aspect-ratio:4/3.4;position:relative;overflow:hidden}
+.who-img img{width:100%;height:100%;object-fit:cover}
+.who-img svg{width:100%;height:100%}
+.who-body{padding:22px 22px 26px}
+.who-body h3{font-size:1.16rem;margin-bottom:8px;line-height:1.25}
+.who-body p{color:var(--navy-70);font-size:.94rem}
+
+/* Survey */
+.survey{background:var(--mint)}
+.survey-grid{display:grid;gap:48px}
+@media(min-width:960px){.survey-grid{grid-template-columns:.8fr 1.2fr;gap:72px;align-items:start}}
+.survey-aside{position:relative}
+@media(min-width:960px){.survey-aside{position:sticky;top:110px}}
+.survey-aside .h2{margin:18px 0 20px}
+.perks{list-style:none;padding:0;margin:32px 0 0;display:grid;gap:14px}
+.perks li{display:flex;gap:12px;align-items:flex-start;font-weight:500}
+.perks svg{width:22px;height:22px;flex:none;color:var(--teal-dark)}
+.form-card{background:var(--paper);border-radius:28px;box-shadow:var(--shadow-md);padding:28px 22px;position:relative}
+@media(min-width:640px){.form-card{padding:44px}}
+.form-progress{display:flex;align-items:center;gap:14px;margin-bottom:30px}
+.form-progress .bar{flex:1;height:6px;border-radius:6px;background:var(--mint);overflow:hidden}
+.form-progress .bar b{display:block;height:100%;width:25%;background:var(--teal);border-radius:6px;transition:width .5s var(--ease)}
+.form-progress span{font-size:.84rem;font-weight:700;color:var(--navy-70);white-space:nowrap}
+.q-step{display:none;animation:fadeUp .45s var(--ease)}
+.q-step.active{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+fieldset{border:0;padding:0;margin:0 0 30px}
+legend{font-size:1.14rem;font-weight:700;letter-spacing:-.015em;margin-bottom:6px;padding:0;line-height:1.35}
+.hint{font-size:.88rem;color:var(--navy-50);margin-bottom:14px;display:block}
+.opts{display:grid;gap:10px}
+@media(min-width:640px){.opts.two{grid-template-columns:1fr 1fr}}
+.opt{position:relative}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt label{
+  display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:14px;border:1.5px solid var(--line-strong);
+  cursor:pointer;font-weight:600;font-size:.96rem;line-height:1.35;transition:border-color .2s,background .2s;background:#fff;min-height:54px;
+}
+.opt label::before{content:"";width:20px;height:20px;border-radius:6px;border:1.5px solid var(--navy-50);flex:none;transition:all .2s;background:#fff center/12px no-repeat}
+.opt input[type=radio] + label::before{border-radius:50%}
+.opt label:hover{border-color:var(--teal)}
+.opt input:checked + label{border-color:var(--teal);background:#f2faf9}
+.opt input:checked + label::before{background-color:var(--teal);border-color:var(--teal);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E")}
+.opt input:focus-visible + label{outline:3px solid var(--teal);outline-offset:2px}
+.scale{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.scale .opt label{justify-content:center;flex-direction:column;gap:2px;padding:14px 4px;text-align:center;font-size:1.1rem}
+.scale .opt label::before{display:none}
+.scale-legend{display:flex;justify-content:space-between;font-size:.8rem;color:var(--navy-50);margin-top:8px;font-weight:500}
+.field{display:grid;gap:8px;margin-bottom:18px}
+.field label{font-weight:700;font-size:.94rem}
+.field input,.field select,.field textarea{
+  width:100%;padding:14px 16px;border-radius:14px;border:1.5px solid var(--line-strong);background:#fff;font-size:1rem;transition:border-color .2s,box-shadow .2s;
+}
+.field textarea{min-height:110px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 4px rgba(42,157,154,.15)}
+.consent{display:flex;gap:12px;align-items:flex-start;font-size:.88rem;color:var(--navy-70);margin:6px 0 22px;line-height:1.5}
+.consent input{width:20px;height:20px;accent-color:var(--teal);flex:none;margin-top:1px}
+.form-nav{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+.form-nav .back{background:none;border:0;font-weight:700;color:var(--navy-70);cursor:pointer;padding:10px 4px;display:inline-flex;align-items:center;gap:6px}
+.form-nav .back:hover{color:var(--navy)}
+.form-nav .back[hidden]{display:none}
+.err{color:#b3412a;font-size:.88rem;font-weight:600;margin-top:-14px;margin-bottom:18px;display:none}
+.err.show{display:block}
+.done{text-align:center;padding:30px 0 10px;display:none;animation:fadeUp .5s var(--ease)}
+.done.show{display:block}
+.done .tick{width:72px;height:72px;margin:0 auto 22px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;box-shadow:0 10px 30px rgba(42,157,154,.35)}
+.done .tick svg{width:34px;height:34px}
+.done h3{font-size:1.6rem;margin-bottom:12px}
+.done p{color:var(--navy-70);max-width:42ch;margin:0 auto 26px}
+
+/* Early access */
+.early{padding:88px 0}
+@media(min-width:960px){.early{padding:120px 0}}
+.early-card{
+  border-radius:36px;background:var(--navy);color:#fff;padding:48px 24px;position:relative;overflow:hidden;
+  display:grid;gap:40px;align-items:center;
+}
+@media(min-width:640px){.early-card{padding:64px 56px}}
+@media(min-width:960px){.early-card{grid-template-columns:1fr 1fr;padding:80px}}
+.early-card::before{content:"";position:absolute;left:-120px;bottom:-200px;width:460px;height:460px;border-radius:50%;background:radial-gradient(closest-side,rgba(42,157,154,.45),transparent)}
+.early-card > *{position:relative}
+.early-card .eyebrow{color:#7fd3cf}.early-card .eyebrow::before{background:#7fd3cf}
+.early-card .h2{margin:18px 0 18px}
+.early-card .h2 em{color:#7fd3cf}
+.early-card p.lead{color:rgba(255,255,255,.75)}
+.early-form{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:24px;padding:26px}
+@media(min-width:640px){.early-form{padding:32px}}
+.early-form .field label{color:#fff}
+.early-form .field input,.early-form .field select{background:rgba(255,255,255,.95);border-color:transparent;color:var(--navy)}
+.early-form .consent{color:rgba(255,255,255,.72)}
+.early-form .consent a{color:#fff}
+.early-form .btn{width:100%}
+.early-form .done h3,.early-form .done p{color:#fff}
+.early-form .done p{color:rgba(255,255,255,.75)}
+.early-form .err{color:#ffb4a1}
+
+/* Footer */
+footer{padding:56px 0 40px;border-top:1px solid var(--line);background:var(--white)}
+.foot{display:grid;gap:32px}
+@media(min-width:860px){.foot{grid-template-columns:1.4fr 1fr 1fr;align-items:start}}
+.foot p{color:var(--navy-70);font-size:.92rem;max-width:46ch;margin-top:14px}
+.foot h4{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--navy-50);margin-bottom:14px}
+.foot ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.foot ul a{text-decoration:none;font-weight:600;font-size:.94rem;color:var(--navy-70)}
+.foot ul a:hover{color:var(--teal-dark)}
+.disclaimer{margin-top:44px;padding-top:24px;border-top:1px solid var(--line);font-size:.82rem;color:var(--navy-50);display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+
+/* Reveal */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+.reveal.d1{transition-delay:.08s}.reveal.d2{transition-delay:.16s}.reveal.d3{transition-delay:.24s}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- Inline icon sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+    <symbol id="i-compass" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+    <symbol id="i-pill" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="8" rx="4" transform="rotate(-45 12 12)"/><path d="M8.5 8.5l7 7"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 5.6a5 5 0 0 0-7.1 0L12 7.3l-1.7-1.7a5 5 0 1 0-7.1 7.1L12 21.5l8.8-8.8a5 5 0 0 0 0-7.1z"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></symbol>
+    <symbol id="i-device" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.5"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6 7-11a7 7 0 1 0-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-plane" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.5 13.5L3 11l1.5-1.5 7.5 1L17 5.5a2 2 0 0 1 3 3L15 13.5l1 7.5-1.5 1.5-2.5-7.5-3.5 3.5V21L7 19l-2-1.5h2.5z"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-5A8 8 0 1 1 21 12z"/></symbol>
+  </defs>
+</svg>
+
+<!-- ======================= NAV ======================= -->
+<header class="nav" id="nav">
+  <div class="container nav-inner">
+    <a href="#top" class="logo" aria-label="Health Travel home">
+      <svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true">
+        <rect width="32" height="32" rx="9" fill="#173B55"/>
+        <path d="M16 7c-4 0-7 3-7 7 0 5 7 11 7 11s7-6 7-11c0-4-3-7-7-7z" fill="#2A9D9A"/>
+        <path d="M16 11v6M13 14h6" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      Health Travel
+    </a>
+    <nav aria-label="Main">
+      <ul class="nav-links">
+        <li><a href="#challenge" data-i18n="nav.challenge">The challenge</a></li>
+        <li><a href="#solution" data-i18n="nav.solution">The idea</a></li>
+        <li><a href="#how" data-i18n="nav.how">How it works</a></li>
+        <li><a href="#who" data-i18n="nav.who">Who it's for</a></li>
+      </ul>
+    </nav>
+    <a href="#survey" class="btn btn-navy btn-sm" data-i18n="nav.cta">Take the survey</a>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ======================= 1. HERO ======================= -->
+<section class="hero" id="top">
+  <div class="container hero-grid">
+    <div>
+      <a href="#survey" class="concept-pill reveal"><b data-i18n="hero.pill.tag">Concept</b><span data-i18n="hero.pill">In validation — your input shapes it</span></a>
+      <h1 class="display reveal d1" data-i18n-html="hero.title">Your health.<br><em>Wherever</em> you go.</h1>
+      <p class="sub reveal d2" data-i18n="hero.sub">Your medical information, organized and ready when you need it.</p>
+      <p class="lead reveal d2" data-i18n="hero.text">A digital health passport designed to help you prepare for your trips, keep your medical information organized and share what matters when you need it.</p>
+      <div class="cta-row reveal d3">
+        <a href="#survey" class="btn btn-primary" data-track="cta_survey_hero"><span data-i18n="cta.primary">Help us shape Health Travel</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a href="#early-access" class="btn btn-ghost" data-track="cta_early_hero" data-i18n="cta.secondary">Join the early access list</a>
+      </div>
+      <div class="hero-meta reveal d3">
+        <span><svg aria-hidden="true"><use href="#i-clock"/></svg><span data-i18n="hero.meta1">Survey takes about 3 minutes</span></span>
+        <span><svg aria-hidden="true"><use href="#i-lock"/></svg><span data-i18n="hero.meta2">Anonymous unless you choose otherwise</span></span>
+      </div>
+    </div>
+
+    <div class="hero-visual reveal d2" aria-label="Concept preview of the Health Travel app on a phone, during trip preparation">
+      <div class="hero-scene" aria-hidden="true">
+        <!-- Illustrated travel-prep scene: suitcase, passport, boarding pass, sunlight -->
+        <svg viewBox="0 0 500 560" preserveAspectRatio="xMidYMid slice">
+          <circle cx="420" cy="70" r="120" fill="#fff6e6" opacity=".7"/>
+          <!-- window light -->
+          <rect x="0" y="380" width="500" height="180" fill="#b2cfca" opacity=".55"/>
+          <!-- suitcase -->
+          <g transform="translate(330 300) rotate(6)">
+            <rect x="0" y="0" width="150" height="200" rx="22" fill="#173B55"/>
+            <rect x="12" y="12" width="126" height="176" rx="16" fill="#1f4865"/>
+            <rect x="52" y="-26" width="46" height="30" rx="10" fill="none" stroke="#173B55" stroke-width="9"/>
+            <rect x="36" y="30" width="10" height="140" rx="5" fill="#173B55"/>
+            <rect x="104" y="30" width="10" height="140" rx="5" fill="#173B55"/>
+            <rect x="70" y="80" width="56" height="36" rx="8" fill="#2A9D9A"/>
+          </g>
+          <!-- passport -->
+          <g transform="translate(40 380) rotate(-14)">
+            <rect width="110" height="150" rx="10" fill="#21516f"/>
+            <circle cx="55" cy="62" r="24" fill="none" stroke="#e8c27a" stroke-width="3"/>
+            <path d="M31 62h48M55 38c-10 12-10 36 0 48M55 38c10 12 10 36 0 48" stroke="#e8c27a" stroke-width="2" fill="none"/>
+            <rect x="28" y="108" width="54" height="6" rx="3" fill="#e8c27a"/>
+          </g>
+          <!-- boarding pass -->
+          <g transform="translate(60 470) rotate(8)">
+            <rect width="190" height="74" rx="10" fill="#fff"/>
+            <rect x="140" width="50" height="74" rx="10" fill="#E8F3F1"/>
+            <rect x="16" y="16" width="60" height="9" rx="4" fill="#173B55"/>
+            <rect x="16" y="34" width="100" height="6" rx="3" fill="#cdd8de"/>
+            <rect x="16" y="48" width="80" height="6" rx="3" fill="#cdd8de"/>
+          </g>
+          <!-- plant leaf shadows -->
+          <path d="M0 120c60 10 90 60 100 120-50-10-90-50-100-120z" fill="#2A9D9A" opacity=".18"/>
+          <path d="M0 200c40-20 90-10 120 30-40 10-90 0-120-30z" fill="#2A9D9A" opacity=".14"/>
+        </svg>
+      </div>
+
+      <div class="phone">
+        <div class="screen">
+          <div class="status"><span>9:41</span><i></i></div>
+          <div class="app">
+            <div class="app-top">
+              <div><div class="hello">Good morning, Lucía</div><div class="app-title">Trip checklist</div></div>
+              <div class="avatar"></div>
+            </div>
+            <div class="card trip">
+              <small>Upcoming trip · 12–19 Mar</small>
+              <div class="route">MAD <span></span> LIS</div>
+              <div class="progress"><b style="width:78%"></b></div>
+              <div class="pmeta"><span>Preparation</span><span>7 of 9 ready</span></div>
+            </div>
+            <div class="label">Before you go</div>
+            <div class="card">
+              <div class="row"><div class="ico"><svg><use href="#i-user"/></svg></div><div class="t"><b>Health profile</b><span>Updated 2 days ago</span></div><div class="check"><svg><use href="#i-check"/></svg></div></div>
+              <div class="row"><div class="ico"><svg><use href="#i-pill"/></svg></div><div class="t"><b>Medication list</b><span>3 items · enough for 9 days</span></div><div class="check"><svg><use href="#i-check"/></svg></div></div>
+              <div class="row"><div class="ico"><svg><use href="#i-doc"/></svg></div><div class="t"><b>Travel documents</b><span>Device letter missing</span></div><div class="check todo"></div></div>
+              <div class="row"><div class="ico"><svg><use href="#i-device"/></svg></div><div class="t"><b>Glucose sensor</b><span>Spare sensors packed</span></div><div class="check"><svg><use href="#i-check"/></svg></div></div>
+            </div>
+            <div class="tabbar">
+              <span class="on"><svg><use href="#i-home"/></svg>Trips</span>
+              <span><svg><use href="#i-user"/></svg>Profile</span>
+              <span><svg><use href="#i-folder"/></svg>Docs</span>
+              <span><svg><use href="#i-share"/></svg>Share</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="float float-1" aria-hidden="true">
+        <div class="ic" style="background:var(--mint);color:var(--teal-dark)"><svg><use href="#i-doc"/></svg></div>
+        <div><strong>Prescription added</strong><small>Insulin · PDF</small></div>
+      </div>
+      <div class="float float-2" aria-hidden="true">
+        <div class="ic" style="background:var(--navy);color:#fff"><svg><use href="#i-shield"/></svg></div>
+        <div><strong>You choose what to share</strong><small>Concept feature</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= 2. CHALLENGE ======================= -->
+<section class="section challenge" id="challenge">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow" data-i18n="ch.eyebrow">The challenge</span>
+      <h2 class="h2" data-i18n-html="ch.title">Travelling with health needs takes <em>extra planning.</em></h2>
+      <p class="lead" data-i18n="ch.lead">Before a trip, there's more to prepare than a suitcase: documents to gather, medication to organize, devices to manage and a plan for the unexpected. Often, that information lives in many different places.</p>
+    </div>
+
+    <div class="challenge-grid">
+      <article class="ch-card reveal">
+        <div class="ch-visual" aria-hidden="true">
+          <div class="doc d1" style="left:16%;top:34px;transform:rotate(-9deg)"><i></i><i></i><i class="s"></i><i></i><i class="xs"></i><span class="tag">Report</span></div>
+          <div class="doc d2" style="left:36%;top:52px;z-index:2"><i></i><i class="s"></i><i></i><i class="xs"></i><span class="tag">Prescription</span></div>
+          <div class="doc d3" style="left:56%;top:40px;transform:rotate(8deg)"><i></i><i></i><i class="xs"></i><i class="s"></i><span class="tag">Certificate</span></div>
+          <div class="mail">Inbox · 2019</div>
+        </div>
+        <div class="ch-body">
+          <span class="num">01</span>
+          <h3 data-i18n="ch.1.t">Medical documents</h3>
+          <p data-i18n="ch.1.p">Reports, prescriptions and certificates are often spread across emails, apps, folders and paper copies.</p>
+        </div>
+      </article>
+
+      <article class="ch-card reveal d1">
+        <div class="ch-visual" aria-hidden="true" style="background:#eef4f2">
+          <div class="organizer">
+            <div class="done"><b>M</b><i></i></div><div class="done"><b>T</b><i class="o"></i></div><div><b>W</b><i></i></div><div><b>T</b><i class="o"></i></div><div><b>F</b><i></i></div><div><b>S</b><i></i></div><div><b>S</b><i class="o"></i></div>
+          </div>
+          <div class="pen"></div>
+          <div class="timez">GMT+1 → GMT−5</div>
+        </div>
+        <div class="ch-body">
+          <span class="num">02</span>
+          <h3 data-i18n="ch.2.t">Medication &amp; treatments</h3>
+          <p data-i18n="ch.2.p">Medication and supplies need planning: quantities, time zones, storage and the paperwork that goes with them.</p>
+        </div>
+      </article>
+
+      <article class="ch-card reveal d2">
+        <div class="ch-visual" aria-hidden="true">
+          <div class="pin"><svg><use href="#i-pin"/></svg>2,140 km from home</div>
+          <div class="qmark">?</div>
+          <div class="mini-phone"><div class="s"><div class="search">Where's my last report…</div><div class="blank"></div><div class="blank" style="width:70%"></div><div class="blank" style="width:85%"></div></div></div>
+        </div>
+        <div class="ch-body">
+          <span class="num">03</span>
+          <h3 data-i18n="ch.3.t">Information access</h3>
+          <p data-i18n="ch.3.p">Away from home, finding the right information and sharing it with the right person isn't always simple.</p>
+        </div>
+      </article>
+    </div>
+
+    <div class="reassure reveal">
+      <svg aria-hidden="true"><use href="#i-heart"/></svg>
+      <p data-i18n="ch.reassure">None of this should stop anyone from travelling. It's simply preparation that deserves a better tool.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= 3. SOLUTION ======================= -->
+<section class="section" id="solution">
+  <div class="container solution-grid">
+    <div class="sol-visual reveal" aria-label="Concept preview of the digital health profile">
+      <div class="phone">
+        <div class="screen">
+          <div class="status"><span>9:41</span><i></i></div>
+          <div class="app">
+            <div class="app-top">
+              <div><div class="hello">Health passport</div><div class="app-title">Lucía Romero</div></div>
+              <div class="avatar"></div>
+            </div>
+            <div class="card" style="display:flex;gap:10px;align-items:center;background:var(--mint);border-color:transparent">
+              <div class="ico" style="background:#fff"><svg><use href="#i-shield"/></svg></div>
+              <div style="flex:1"><b style="font-size:11px">Profile 92% complete</b><div style="font-size:9.5px;color:var(--navy-70)">Add an emergency contact</div></div>
+            </div>
+            <div class="label">Conditions</div>
+            <div class="chips"><span class="chip">Type 1 diabetes</span><span class="chip">Asthma (mild)</span></div>
+            <div class="label">Allergies</div>
+            <div class="chips"><span class="chip warn">Penicillin</span><span class="chip warn">Latex</span></div>
+            <div class="label">Medication</div>
+            <div class="card">
+              <div class="row"><div class="ico"><svg><use href="#i-pill"/></svg></div><div class="t"><b>Insulin (long-acting)</b><span>Daily · evening</span></div></div>
+              <div class="row"><div class="ico"><svg><use href="#i-pill"/></svg></div><div class="t"><b>Insulin (rapid)</b><span>With meals</span></div></div>
+              <div class="row"><div class="ico"><svg><use href="#i-device"/></svg></div><div class="t"><b>Glucose sensor</b><span>Replaced every 14 days</span></div></div>
+            </div>
+            <div class="tabbar">
+              <span><svg><use href="#i-home"/></svg>Trips</span>
+              <span class="on"><svg><use href="#i-user"/></svg>Profile</span>
+              <span><svg><use href="#i-folder"/></svg>Docs</span>
+              <span><svg><use href="#i-share"/></svg>Share</span>
+            </div>
+          </div>
+        </div>
+        <span class="concept-tag">Concept preview · sample data</span>
+      </div>
+    </div>
+
+    <div>
+      <div class="reveal">
+        <span class="eyebrow" data-i18n="sol.eyebrow">The idea</span>
+        <h2 class="h2" style="margin:18px 0 20px" data-i18n-html="sol.title">One place for your <em>health information.</em></h2>
+        <p class="lead" data-i18n="sol.lead">Health Travel proposes a portable digital health passport: a single, secure space to bring together your relevant health information and documents, so they're ready before you leave and easy to find while you're away.</p>
+      </div>
+      <div class="benefits">
+        <div class="benefit reveal d1">
+          <div class="bi"><svg aria-hidden="true"><use href="#i-folder"/></svg></div>
+          <div><h3>ORGANIZE</h3><p data-i18n="sol.b1">Keep your medical information and documents together.</p></div>
+        </div>
+        <div class="benefit reveal d2">
+          <div class="bi"><svg aria-hidden="true"><use href="#i-compass"/></svg></div>
+          <div><h3>ACCESS</h3><p data-i18n="sol.b2">Find the information you need when travelling.</p></div>
+        </div>
+        <div class="benefit reveal d3">
+          <div class="bi"><svg aria-hidden="true"><use href="#i-share"/></svg></div>
+          <div><h3>SHARE</h3><p data-i18n="sol.b3">Choose what information to share and with whom.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= 4. HOW IT WORKS ======================= -->
+<section class="section how" id="how">
+  <div class="container">
+    <div class="section-head center reveal">
+      <span class="eyebrow" data-i18n="how.eyebrow">How it could work</span>
+      <h2 class="h2" style="margin-top:18px" data-i18n-html="how.title">Your health information, <em>made easier to manage.</em></h2>
+      <p class="lead" data-i18n="how.lead">Three concept screens that show the experience we're exploring. Your feedback will decide what gets built first.</p>
+    </div>
+
+    <div class="steps">
+      <!-- Step 1 -->
+      <div class="step reveal">
+        <div class="phone" aria-label="Concept screen: health profile">
+          <div class="screen">
+            <div class="status"><span>9:41</span><i></i></div>
+            <div class="app">
+              <div class="app-top"><div><div class="hello">Step 1 of 3</div><div class="app-title">Your health profile</div></div><div class="avatar"></div></div>
+              <div class="card">
+                <div class="row"><div class="ico"><svg><use href="#i-heart"/></svg></div><div class="t"><b>Conditions</b><span>Type 1 diabetes, asthma</span></div></div>
+                <div class="row"><div class="ico"><svg><use href="#i-pill"/></svg></div><div class="t"><b>Medication</b><span>3 active</span></div></div>
+                <div class="row"><div class="ico"><svg><use href="#i-alert"/></svg></div><div class="t"><b>Allergies</b><span>Penicillin, latex</span></div></div>
+                <div class="row"><div class="ico"><svg><use href="#i-device"/></svg></div><div class="t"><b>Devices</b><span>Glucose sensor, pen</span></div></div>
+                <div class="row"><div class="ico"><svg><use href="#i-user"/></svg></div><div class="t"><b>Emergency contact</b><span>Add someone you trust</span></div></div>
+              </div>
+              <div class="label">Languages</div>
+              <div class="chips"><span class="chip">English</span><span class="chip">Español</span><span class="chip">+ Add</span></div>
+              <div class="tabbar"><span><svg><use href="#i-home"/></svg>Trips</span><span class="on"><svg><use href="#i-user"/></svg>Profile</span><span><svg><use href="#i-folder"/></svg>Docs</span><span><svg><use href="#i-share"/></svg>Share</span></div>
+            </div>
+          </div>
+          <span class="concept-tag">Concept preview</span>
+        </div>
+        <div class="step-n">01</div>
+        <h3 data-i18n="how.1.t">Your Health Profile</h3>
+        <p data-i18n="how.1.p">Relevant health information, medication, allergies and treatments, kept in one clear profile.</p>
+      </div>
+
+      <!-- Step 2 -->
+      <div class="step reveal d1">
+        <div class="phone" aria-label="Concept screen: medical documents">
+          <div class="screen">
+            <div class="status"><span>9:41</span><i></i></div>
+            <div class="app">
+              <div class="app-top"><div><div class="hello">Step 2 of 3</div><div class="app-title">Your documents</div></div><div class="avatar"></div></div>
+              <div class="chips"><span class="chip" style="background:var(--navy);color:#fff">All · 6</span><span class="chip">Prescriptions</span><span class="chip">Reports</span></div>
+              <div class="card">
+                <div class="row"><div class="ico"><svg><use href="#i-doc"/></svg></div><div class="t"><b>Prescription · Insulin</b><span>PDF · Jan 2026</span></div></div>
+                <div class="row"><div class="ico"><svg><use href="#i-doc"/></svg></div><div class="t"><b>Medical report</b><span>Endocrinology · PDF</span></div></div>
+                <div class="row"><div class="ico"><svg><use href="#i-doc"/></svg></div><div class="t"><b>Travel letter · devices</b><span>For airport security</span></div></div>
+                <div class="row"><div class="ico"><svg><use href="#i-doc"/></svg></div><div class="t"><b>Vaccination certificate</b><span>Image · 2025</span></div></div>
+                <div class="row"><div class="ico"><svg><use href="#i-doc"/></svg></div><div class="t"><b>Insurance card</b><span>Front &amp; back</span></div></div>
+              </div>
+              <div class="app-btn">+ Add document</div>
+              <div class="tabbar"><span><svg><use href="#i-home"/></svg>Trips</span><span><svg><use href="#i-user"/></svg>Profile</span><span class="on"><svg><use href="#i-folder"/></svg>Docs</span><span><svg><use href="#i-share"/></svg>Share</span></div>
+            </div>
+          </div>
+          <span class="concept-tag">Concept preview</span>
+        </div>
+        <div class="step-n">02</div>
+        <h3 data-i18n="how.2.t">Your Medical Documents</h3>
+        <p data-i18n="how.2.p">Reports, prescriptions and certificates organized in a single space, instead of scattered across inboxes.</p>
+      </div>
+
+      <!-- Step 3 -->
+      <div class="step reveal d2">
+        <div class="phone" aria-label="Concept screen: share selected information by QR or link">
+          <div class="screen">
+            <div class="status"><span>9:41</span><i></i></div>
+            <div class="app">
+              <div class="app-top"><div><div class="hello">Step 3 of 3</div><div class="app-title">Share what matters</div></div><div class="avatar"></div></div>
+              <div class="card">
+                <div class="row"><div class="t"><b>Medication</b></div><div class="toggle"></div></div>
+                <div class="row"><div class="t"><b>Allergies</b></div><div class="toggle"></div></div>
+                <div class="row"><div class="t"><b>Conditions</b></div><div class="toggle"></div></div>
+                <div class="row"><div class="t"><b>Documents</b></div><div class="toggle off"></div></div>
+              </div>
+              <div class="qr" id="qr"></div>
+              <div style="text-align:center;font-size:9.5px;color:var(--navy-50);font-weight:600">Access expires in 24 h · Revoke anytime</div>
+              <div class="app-btn">Share link</div>
+            </div>
+          </div>
+          <span class="concept-tag">Concept preview</span>
+        </div>
+        <div class="step-n">03</div>
+        <h3 data-i18n="how.3.t">Share What Matters</h3>
+        <p data-i18n="how.3.p">Select exactly what to share and send it via QR code or link, with permissions you control.</p>
+      </div>
+    </div>
+
+    <p class="how-note reveal"><svg width="18" height="18" aria-hidden="true"><use href="#i-alert"/></svg><span data-i18n-html="how.note"><b>These screens are a concept.</b> Health Travel is not available yet: we're validating the idea before building it.</span></p>
+  </div>
+</section>
+
+<!-- ======================= 5. WHO IS IT FOR ======================= -->
+<section class="section" id="who">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow" data-i18n="who.eyebrow">Who it's for</span>
+      <h2 class="h2" style="margin-top:18px" data-i18n-html="who.title">Designed for <em>different health needs.</em></h2>
+      <p class="lead" data-i18n="who.lead">Whether you're planning a weekend away or a long trip abroad, for yourself or for someone you care for.</p>
+    </div>
+
+    <!--
+      PHOTOS: each .who-img contains an illustration placeholder.
+      To use real photography, replace the <svg> with:
+      <img src="images/chronic.jpg" alt="..." loading="lazy">
+    -->
+    <div class="who-grid">
+      <article class="who-card reveal">
+        <div class="who-img">
+          <svg viewBox="0 0 400 340" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <rect width="400" height="340" fill="#E8F3F1"/>
+            <circle cx="320" cy="60" r="70" fill="#fff6e6"/>
+            <path d="M0 260 Q100 200 200 240 T400 220 V340 H0z" fill="#cfe3df"/>
+            <circle cx="170" cy="150" r="34" fill="#d99a78"/>
+            <path d="M120 300c0-50 22-86 50-86s50 36 50 86z" fill="#2A9D9A"/>
+            <path d="M136 140c0-28 18-44 36-44s34 14 34 36c-10-10-30-14-46-8-10 4-18 10-24 16z" fill="#3a2a22"/>
+            <rect x="228" y="200" width="70" height="100" rx="12" fill="#173B55"/>
+            <rect x="244" y="186" width="38" height="18" rx="6" fill="none" stroke="#173B55" stroke-width="6"/>
+            <circle cx="300" cy="140" r="22" fill="#fff"/><path d="M290 140l7 7 13-13" stroke="#2A9D9A" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="who-body">
+          <h3 data-i18n="who.1.t">People living with chronic conditions</h3>
+          <p data-i18n="who.1.p">Keep your history, treatments and key reports at hand wherever you are.</p>
+        </div>
+      </article>
+
+      <article class="who-card reveal d1">
+        <div class="who-img">
+          <svg viewBox="0 0 400 340" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <rect width="400" height="340" fill="#f1ede4"/>
+            <rect x="0" y="230" width="400" height="110" fill="#e2dccf"/>
+            <circle cx="120" cy="70" r="40" fill="#fff" opacity=".8"/>
+            <rect x="70" y="150" width="120" height="90" rx="14" fill="#fff"/>
+            <rect x="84" y="166" width="92" height="10" rx="5" fill="#173B55"/>
+            <rect x="84" y="186" width="70" height="7" rx="3" fill="#cdd8de"/>
+            <rect x="84" y="202" width="80" height="7" rx="3" fill="#cdd8de"/>
+            <rect x="220" y="130" width="56" height="110" rx="12" fill="#2A9D9A"/>
+            <rect x="214" y="118" width="68" height="20" rx="6" fill="#173B55"/>
+            <rect x="230" y="160" width="36" height="46" rx="4" fill="#fff" opacity=".85"/>
+            <g transform="translate(300 200) rotate(30)"><rect width="56" height="22" rx="11" fill="#fff"/><rect width="28" height="22" rx="11" fill="#f2b66d"/></g>
+            <g transform="translate(290 160) rotate(-20)"><rect width="44" height="18" rx="9" fill="#fff"/><rect width="22" height="18" rx="9" fill="#2A9D9A"/></g>
+          </svg>
+        </div>
+        <div class="who-body">
+          <h3 data-i18n="who.2.t">Travellers with ongoing medication</h3>
+          <p data-i18n="who.2.p">Plan doses and supplies, and carry the prescriptions that go with them.</p>
+        </div>
+      </article>
+
+      <article class="who-card reveal d2">
+        <div class="who-img">
+          <svg viewBox="0 0 400 340" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <rect width="400" height="340" fill="#dde9ee"/>
+            <rect x="0" y="0" width="400" height="140" fill="#cfe0e8"/>
+            <rect x="40" y="30" width="90" height="70" rx="8" fill="#fff" opacity=".7"/>
+            <rect x="150" y="30" width="90" height="70" rx="8" fill="#fff" opacity=".7"/>
+            <rect x="260" y="30" width="90" height="70" rx="8" fill="#fff" opacity=".7"/>
+            <path d="M110 340c0-80 40-130 90-130s90 50 90 130z" fill="#173B55"/>
+            <circle cx="200" cy="170" r="36" fill="#a8704f"/>
+            <path d="M164 160c0-26 18-40 36-40s36 14 36 40c-8-12-24-18-36-18s-28 6-36 18z" fill="#1d1612"/>
+            <circle cx="148" cy="262" r="20" fill="#fff"/><circle cx="148" cy="262" r="9" fill="#2A9D9A"/>
+            <rect x="250" y="230" width="60" height="96" rx="12" fill="#fff"/>
+            <rect x="258" y="244" width="44" height="56" rx="6" fill="#E8F3F1"/>
+            <path d="M264 276l8-10 8 14 6-8 8 6" stroke="#2A9D9A" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="who-body">
+          <h3 data-i18n="who.3.t">People travelling with medical devices</h3>
+          <p data-i18n="who.3.p">Insulin pumps, sensors and other devices, with the documentation to explain them.</p>
+        </div>
+      </article>
+
+      <article class="who-card reveal d3">
+        <div class="who-img">
+          <svg viewBox="0 0 400 340" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <rect width="400" height="340" fill="#f3e9df"/>
+            <circle cx="330" cy="70" r="80" fill="#fff6e6"/>
+            <path d="M0 280 Q200 230 400 280 V340 H0z" fill="#e6d6c6"/>
+            <circle cx="150" cy="150" r="32" fill="#e2b08f"/>
+            <path d="M118 140c0-22 14-36 32-36s32 14 32 34c-12-6-34-10-64 2z" fill="#7a4b2e"/>
+            <path d="M96 320c0-70 24-110 54-110s54 40 54 110z" fill="#2A9D9A"/>
+            <circle cx="262" cy="130" r="38" fill="#c98f70"/>
+            <path d="M226 124c0-30 18-44 36-44s38 16 38 40c-6 4-16 4-24-2-10 8-34 10-50 6z" fill="#d9d9d9"/>
+            <path d="M200 330c0-80 28-124 62-124s62 44 62 124z" fill="#173B55"/>
+            <path d="M200 252c18-8 30-4 42 8" stroke="#e2b08f" stroke-width="14" stroke-linecap="round" fill="none"/>
+          </svg>
+        </div>
+        <div class="who-body">
+          <h3 data-i18n="who.4.t">Families and caregivers</h3>
+          <p data-i18n="who.4.p">Organize trips for someone you care for, with their information ready to share.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= 6. SURVEY (primary conversion) ======================= -->
+<section class="section survey" id="survey">
+  <div class="container survey-grid">
+    <div class="survey-aside reveal">
+      <span class="eyebrow" data-i18n="sv.eyebrow">Help us build it</span>
+      <h2 class="h2" data-i18n-html="sv.title">Your experience <em>shapes</em> Health Travel.</h2>
+      <p class="lead" data-i18n="sv.lead">We're validating this idea with the people it's meant for. Tell us how you prepare for trips today and what would actually help.</p>
+      <ul class="perks">
+        <li><svg aria-hidden="true"><use href="#i-clock"/></svg><span data-i18n="sv.p1">About 3 minutes, 4 short steps</span></li>
+        <li><svg aria-hidden="true"><use href="#i-lock"/></svg><span data-i18n="sv.p2">No medical details required. Anonymous by default.</span></li>
+        <li><svg aria-hidden="true"><use href="#i-chat"/></svg><span data-i18n="sv.p3">Every answer is read by the team behind the project</span></li>
+      </ul>
+    </div>
+
+    <div class="form-card reveal d1">
+      <form id="surveyForm" novalidate>
+        <div class="form-progress" aria-hidden="true"><div class="bar"><b id="svBar"></b></div><span id="svCount">Step 1 of 4</span></div>
+
+        <!-- Step 1 -->
+        <div class="q-step active" data-step="1">
+          <fieldset>
+            <legend>Which of these describes you? </legend>
+            <span class="hint">Select all that apply.</span>
+            <div class="opts two">
+              <div class="opt"><input type="checkbox" id="p1" name="profile" value="chronic_condition"><label for="p1">I live with a chronic condition</label></div>
+              <div class="opt"><input type="checkbox" id="p2" name="profile" value="ongoing_medication"><label for="p2">I take ongoing medication</label></div>
+              <div class="opt"><input type="checkbox" id="p3" name="profile" value="medical_device"><label for="p3">I travel with a medical device</label></div>
+              <div class="opt"><input type="checkbox" id="p4" name="profile" value="specific_treatment"><label for="p4">I follow a specific treatment</label></div>
+              <div class="opt"><input type="checkbox" id="p5" name="profile" value="caregiver"><label for="p5">I organize trips for someone else</label></div>
+              <div class="opt"><input type="checkbox" id="p6" name="profile" value="other"><label for="p6">None of these / other</label></div>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>How often do you travel abroad?</legend>
+            <div class="opts two">
+              <div class="opt"><input type="radio" id="f1" name="frequency" value="1_or_less"><label for="f1">Once a year or less</label></div>
+              <div class="opt"><input type="radio" id="f2" name="frequency" value="2_3"><label for="f2">2–3 times a year</label></div>
+              <div class="opt"><input type="radio" id="f3" name="frequency" value="4_plus"><label for="f3">4 or more times a year</label></div>
+              <div class="opt"><input type="radio" id="f4" name="frequency" value="planning"><label for="f4">I'm planning my first trip</label></div>
+            </div>
+          </fieldset>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="q-step" data-step="2">
+          <fieldset>
+            <legend>What's hardest about preparing a trip today?</legend>
+            <span class="hint">Pick up to three.</span>
+            <div class="opts" data-max="3">
+              <div class="opt"><input type="checkbox" id="c1" name="challenges" value="gathering_documents"><label for="c1">Gathering reports, prescriptions and certificates</label></div>
+              <div class="opt"><input type="checkbox" id="c2" name="challenges" value="medication_planning"><label for="c2">Planning medication quantities and timing</label></div>
+              <div class="opt"><input type="checkbox" id="c3" name="challenges" value="devices_security"><label for="c3">Explaining devices or supplies at security</label></div>
+              <div class="opt"><input type="checkbox" id="c4" name="challenges" value="language"><label for="c4">Communicating health info in another language</label></div>
+              <div class="opt"><input type="checkbox" id="c5" name="challenges" value="finding_info_abroad"><label for="c5">Finding information quickly while away</label></div>
+              <div class="opt"><input type="checkbox" id="c6" name="challenges" value="sharing_safely"><label for="c6">Sharing information safely with a professional</label></div>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Where is your health information today?</legend>
+            <span class="hint">Select all that apply.</span>
+            <div class="opts two">
+              <div class="opt"><input type="checkbox" id="w1" name="storage" value="paper"><label for="w1">Paper copies</label></div>
+              <div class="opt"><input type="checkbox" id="w2" name="storage" value="email"><label for="w2">Email attachments</label></div>
+              <div class="opt"><input type="checkbox" id="w3" name="storage" value="phone_photos"><label for="w3">Photos on my phone</label></div>
+              <div class="opt"><input type="checkbox" id="w4" name="storage" value="health_apps"><label for="w4">Health system or clinic apps</label></div>
+              <div class="opt"><input type="checkbox" id="w5" name="storage" value="cloud"><label for="w5">Cloud folders</label></div>
+              <div class="opt"><input type="checkbox" id="w6" name="storage" value="memory"><label for="w6">Mostly in my head</label></div>
+            </div>
+          </fieldset>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="q-step" data-step="3">
+          <fieldset>
+            <legend>How useful would a digital health passport be for you?</legend>
+            <div class="scale">
+              <div class="opt"><input type="radio" id="u1" name="usefulness" value="1"><label for="u1">1</label></div>
+              <div class="opt"><input type="radio" id="u2" name="usefulness" value="2"><label for="u2">2</label></div>
+              <div class="opt"><input type="radio" id="u3" name="usefulness" value="3"><label for="u3">3</label></div>
+              <div class="opt"><input type="radio" id="u4" name="usefulness" value="4"><label for="u4">4</label></div>
+              <div class="opt"><input type="radio" id="u5" name="usefulness" value="5"><label for="u5">5</label></div>
+            </div>
+            <div class="scale-legend"><span>Not useful</span><span>Very useful</span></div>
+          </fieldset>
+          <fieldset>
+            <legend>Which feature matters most to you?</legend>
+            <div class="opts">
+              <div class="opt"><input type="radio" id="m1" name="top_feature" value="profile"><label for="m1">A clear health profile (conditions, medication, allergies)</label></div>
+              <div class="opt"><input type="radio" id="m2" name="top_feature" value="documents"><label for="m2">All my medical documents in one place</label></div>
+              <div class="opt"><input type="radio" id="m3" name="top_feature" value="sharing"><label for="m3">Sharing selected information by QR or link</label></div>
+              <div class="opt"><input type="radio" id="m4" name="top_feature" value="trip_checklist"><label for="m4">A pre-trip checklist</label></div>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>What would make you hesitate to use it?</legend>
+            <span class="hint">Select all that apply.</span>
+            <div class="opts two">
+              <div class="opt"><input type="checkbox" id="h1" name="concerns" value="privacy"><label for="h1">Privacy and data security</label></div>
+              <div class="opt"><input type="checkbox" id="h2" name="concerns" value="effort"><label for="h2">Time to set it up</label></div>
+              <div class="opt"><input type="checkbox" id="h3" name="concerns" value="acceptance"><label for="h3">Whether professionals would accept it</label></div>
+              <div class="opt"><input type="checkbox" id="h4" name="concerns" value="offline"><label for="h4">Access without internet</label></div>
+              <div class="opt"><input type="checkbox" id="h5" name="concerns" value="cost"><label for="h5">Cost</label></div>
+              <div class="opt"><input type="checkbox" id="h6" name="concerns" value="none"><label for="h6">Nothing, I'd try it</label></div>
+            </div>
+          </fieldset>
+        </div>
+
+        <!-- Step 4 -->
+        <div class="q-step" data-step="4">
+          <div class="field">
+            <label for="story">Anything else we should know? <span style="font-weight:500;color:var(--navy-50)">(optional)</span></label>
+            <textarea id="story" name="comments" placeholder="A situation you've faced, a tool you use, an idea…"></textarea>
+          </div>
+          <div class="field">
+            <label for="svEmail">Want to help test the first version? <span style="font-weight:500;color:var(--navy-50)">(optional)</span></label>
+            <input type="email" id="svEmail" name="email" placeholder="you@example.com" autocomplete="email">
+          </div>
+          <label class="consent" id="svConsentWrap" hidden>
+            <input type="checkbox" id="svConsent" name="consent_contact">
+            <span>I agree that Health Travel may contact me about early tests of the product. I can unsubscribe at any time.</span>
+          </label>
+          <p class="err" id="svErr" role="alert">Please accept the consent box to leave your email, or clear the field.</p>
+        </div>
+
+        <p class="err" id="svStepErr" role="alert">Please answer at least one question to continue.</p>
+
+        <div class="form-nav" id="svNav">
+          <button type="button" class="back" id="svBack" hidden>← Back</button>
+          <span></span>
+          <button type="button" class="btn btn-primary" id="svNext">Continue<svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        </div>
+      </form>
+
+      <div class="done" id="svDone" role="status">
+        <div class="tick"><svg><use href="#i-check"/></svg></div>
+        <h3>Thank you for helping us.</h3>
+        <p>Your answers help us decide what Health Travel should become. Want to follow the project as it grows?</p>
+        <a href="#early-access" class="btn btn-navy">Join the early access list<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= 7. EARLY ACCESS (secondary conversion) ======================= -->
+<section class="early" id="early-access">
+  <div class="container">
+    <div class="early-card reveal">
+      <div>
+        <span class="eyebrow" data-i18n="ea.eyebrow">Early access</span>
+        <h2 class="h2" data-i18n-html="ea.title">Be part of the <em>first tests.</em></h2>
+        <p class="lead" data-i18n="ea.lead">Join a small community of travellers who'll try early prototypes, share honest feedback and get updates as the project evolves. No spam, no commitment.</p>
+      </div>
+      <div class="early-form">
+        <form id="earlyForm" novalidate>
+          <div class="field">
+            <label for="eaName">First name</label>
+            <input type="text" id="eaName" name="name" autocomplete="given-name" placeholder="Your first name">
+          </div>
+          <div class="field">
+            <label for="eaEmail">Email</label>
+            <input type="email" id="eaEmail" name="email" autocomplete="email" placeholder="you@example.com" required>
+          </div>
+          <div class="field">
+            <label for="eaRole">I'm interested as…</label>
+            <select id="eaRole" name="interest">
+              <option value="traveller">A traveller with health needs</option>
+              <option value="caregiver">A family member or caregiver</option>
+              <option value="professional">A health professional</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+          <label class="consent">
+            <input type="checkbox" id="eaConsent" name="consent" required>
+            <span>I agree to receive updates and invitations to test Health Travel. I can unsubscribe at any time.</span>
+          </label>
+          <p class="err" id="eaErr" role="alert">Please enter a valid email and accept the consent box.</p>
+          <button type="submit" class="btn btn-primary" data-track="cta_early_submit">Join the early access list<svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        </form>
+        <div class="done" id="eaDone" role="status">
+          <div class="tick"><svg><use href="#i-check"/></svg></div>
+          <h3>You're on the list.</h3>
+          <p>We'll be in touch when the first prototype is ready to test.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ======================= FOOTER ======================= -->
+<footer>
+  <div class="container">
+    <div class="foot">
+      <div>
+        <a href="#top" class="logo" aria-label="Health Travel home">
+          <svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#173B55"/><path d="M16 7c-4 0-7 3-7 7 0 5 7 11 7 11s7-6 7-11c0-4-3-7-7-7z" fill="#2A9D9A"/><path d="M16 11v6M13 14h6" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>
+          Health Travel
+        </a>
+        <p data-i18n="ft.about">A digital health passport concept for people who travel with health needs. Currently in the validation phase.</p>
+      </div>
+      <div>
+        <h4>Project</h4>
+        <ul>
+          <li><a href="#solution">The idea</a></li>
+          <li><a href="#how">How it works</a></li>
+          <li><a href="#survey">Take the survey</a></li>
+          <li><a href="#early-access">Early access</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="mailto:hello@healthtravel.example">hello@healthtravel.example</a></li>
+          <li><a href="#" id="privacyLink">Privacy policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="disclaimer">
+      <span data-i18n="ft.disclaimer">Health Travel is a concept under development. It is not a medical service and does not provide medical advice.</span>
+      <span>© <span id="year">2026</span> Health Travel</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* =========================================================
+   CONFIG — connect your form backend here
+   Works with Formspree, Getform, Basin, Make/Zapier webhooks,
+   Google Apps Script, etc. (POST JSON).
+   Leave empty to test locally: submissions are logged to the console.
+   ========================================================= */
+const CONFIG = {
+  surveyEndpoint: '',        // e.g. 'https://formspree.io/f/xxxxxxx'
+  earlyAccessEndpoint: '',   // e.g. 'https://formspree.io/f/yyyyyyy'
+  privacyUrl: '#'            // link to your privacy policy
+};
+
+/* =========================================================
+   i18n — add a Spanish version later by filling `es`
+   Use ?lang=es in the URL to load it.
+   ========================================================= */
+const I18N = {
+  es: {
+    // 'hero.sub': 'Tu información médica, organizada y lista cuando la necesites.',
+  }
+};
+(function applyLang(){
+  const lang = new URLSearchParams(location.search).get('lang');
+  const dict = I18N[lang];
+  if(!dict) return;
+  document.documentElement.lang = lang;
+  document.querySelectorAll('[data-i18n]').forEach(el=>{ const v = dict[el.dataset.i18n]; if(v) el.textContent = v; });
+  document.querySelectorAll('[data-i18n-html]').forEach(el=>{ const v = dict[el.dataset.i18nHtml]; if(v) el.innerHTML = v; });
+})();
+
+document.getElementById('year').textContent = new Date().getFullYear();
+document.getElementById('privacyLink').href = CONFIG.privacyUrl;
+
+/* Nav border on scroll */
+const nav = document.getElementById('nav');
+addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>8),{passive:true});
+
+/* Reveal on scroll */
+const io = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+/* Decorative QR pattern (not a real code) */
+(function drawQR(){
+  const n=21, s=100/n; let r='';
+  let seed=7; const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+  const finder=(x,y)=>`<rect x="${x*s}" y="${y*s}" width="${7*s}" height="${7*s}" fill="#173B55"/><rect x="${(x+1)*s}" y="${(y+1)*s}" width="${5*s}" height="${5*s}" fill="#fff"/><rect x="${(x+2)*s}" y="${(y+2)*s}" width="${3*s}" height="${3*s}" fill="#173B55"/>`;
+  const inFinder=(x,y)=>(x<8&&y<8)||(x>12&&y<8)||(x<8&&y>12);
+  for(let y=0;y<n;y++)for(let x=0;x<n;x++){ if(!inFinder(x,y)&&rnd()>.52) r+=`<rect x="${x*s}" y="${y*s}" width="${s}" height="${s}" rx="${s*.2}" fill="#173B55"/>`; }
+  document.getElementById('qr').innerHTML=`<svg viewBox="0 0 100 100" aria-hidden="true">${finder(0,0)+finder(14,0)+finder(0,14)+r}<rect x="40" y="40" width="20" height="20" rx="5" fill="#fff"/><rect x="43" y="43" width="14" height="14" rx="4" fill="#2A9D9A"/></svg>`;
+})();
+
+/* Analytics hook — plug in GA4 / Plausible / etc. */
+function track(event, data){
+  if(window.gtag) gtag('event', event, data||{});
+  if(window.plausible) plausible(event, {props:data||{}});
+}
+document.querySelectorAll('[data-track]').forEach(el=>el.addEventListener('click',()=>track(el.dataset.track)));
+
+/* Send helper */
+async function send(endpoint, payload){
+  if(!endpoint){ console.info('[Health Travel] No endpoint configured. Payload:', payload); return true; }
+  const res = await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(payload)});
+  return res.ok;
+}
+
+/* =========================================================
+   SURVEY — multi-step
+   ========================================================= */
+(function survey(){
+  const form = document.getElementById('surveyForm');
+  const steps = [...form.querySelectorAll('.q-step')];
+  const total = steps.length;
+  const next = document.getElementById('svNext');
+  const back = document.getElementById('svBack');
+  const bar = document.getElementById('svBar');
+  const count = document.getElementById('svCount');
+  const stepErr = document.getElementById('svStepErr');
+  const email = document.getElementById('svEmail');
+  const consentWrap = document.getElementById('svConsentWrap');
+  const consent = document.getElementById('svConsent');
+  const err = document.getElementById('svErr');
+  let i = 0, started = false;
+
+  // limit "pick up to 3"
+  form.querySelectorAll('[data-max]').forEach(group=>{
+    const max = +group.dataset.max;
+    group.addEventListener('change',()=>{
+      const boxes=[...group.querySelectorAll('input')];
+      const n=boxes.filter(b=>b.checked).length;
+      boxes.forEach(b=>{ if(!b.checked){ b.disabled = n>=max; b.nextElementSibling.style.opacity = n>=max ? .45 : 1; } });
+    });
+  });
+
+  form.addEventListener('change',()=>{ if(!started){ started=true; track('survey_start'); } stepErr.classList.remove('show'); });
+  email.addEventListener('input',()=>{ consentWrap.hidden = !email.value.trim(); err.classList.remove('show'); });
+
+  function render(){
+    steps.forEach((s,k)=>s.classList.toggle('active',k===i));
+    bar.style.width = ((i+1)/total*100)+'%';
+    count.textContent = `Step ${i+1} of ${total}`;
+    back.hidden = i===0;
+    next.innerHTML = i===total-1 ? 'Send my answers<svg aria-hidden="true"><use href="#i-arrow"/></svg>' : 'Continue<svg aria-hidden="true"><use href="#i-arrow"/></svg>';
+  }
+  function stepAnswered(k){
+    if(k===total-1) return true;
+    return steps[k].querySelector('input:checked') !== null;
+  }
+  function scrollToForm(){
+    const top = form.closest('.form-card').getBoundingClientRect().top + scrollY - 90;
+    if(Math.abs(scrollY-top)>120) scrollTo({top,behavior:'smooth'});
+  }
+  function collect(){
+    const fd = new FormData(form), out = {};
+    for(const [k,v] of fd.entries()){ if(out[k]!==undefined){ out[k]=[].concat(out[k],v); } else out[k]=v; }
+    ['profile','challenges','storage','concerns'].forEach(k=>{ if(out[k]!==undefined) out[k]=[].concat(out[k]); });
+    out.consent_contact = consent.checked;
+    out.submitted_at = new Date().toISOString();
+    out.lang = document.documentElement.lang;
+    out.source = 'landing_survey';
+    return out;
+  }
+
+  next.addEventListener('click', async ()=>{
+    if(!stepAnswered(i)){ stepErr.classList.add('show'); return; }
+    if(i<total-1){ i++; render(); scrollToForm(); track('survey_step',{step:i+1}); return; }
+    // final step validation
+    const em = email.value.trim();
+    if(em && (!email.checkValidity() || !consent.checked)){ err.classList.add('show'); return; }
+    next.disabled = true; next.textContent = 'Sending…';
+    try{
+      const ok = await send(CONFIG.surveyEndpoint, collect());
+      if(!ok) throw new Error('send failed');
+      form.style.display='none';
+      document.getElementById('svDone').classList.add('show');
+      track('survey_complete');
+    }catch(e){
+      next.disabled=false; render();
+      stepErr.textContent='Something went wrong. Please try again in a moment.'; stepErr.classList.add('show');
+    }
+  });
+  back.addEventListener('click',()=>{ if(i>0){ i--; render(); stepErr.classList.remove('show'); } });
+  render();
+})();
+
+/* =========================================================
+   EARLY ACCESS
+   ========================================================= */
+(function early(){
+  const form = document.getElementById('earlyForm');
+  const err = document.getElementById('eaErr');
+  form.addEventListener('input',()=>err.classList.remove('show'));
+  form.addEventListener('submit', async e=>{
+    e.preventDefault();
+    const email = form.email;
+    if(!email.value.trim() || !email.checkValidity() || !form.consent.checked){ err.textContent='Please enter a valid email and accept the consent box.'; err.classList.add('show'); return; }
+    const btn = form.querySelector('button[type=submit]');
+    btn.disabled = true; btn.textContent='Joining…';
+    try{
+      const ok = await send(CONFIG.earlyAccessEndpoint,{
+        name:form.name.value.trim(), email:email.value.trim(), interest:form.interest.value,
+        consent:true, submitted_at:new Date().toISOString(), source:'landing_early_access'
+      });
+      if(!ok) throw new Error();
+      form.style.display='none';
+      document.getElementById('eaDone').classList.add('show');
+      track('early_access_signup');
+    }catch(_){
+      btn.disabled=false; btn.innerHTML='Join the early access list<svg aria-hidden="true"><use href="#i-arrow"/></svg>';
+      err.textContent='Something went wrong. Please try again in a moment.'; err.classList.add('show');
+    }
+  });
+})();
+</script>
+</body>
+</html>
