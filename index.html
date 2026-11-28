@@ -1124,8 +1124,8 @@ footer{padding:56px 0 40px;border-top:1px solid var(--line);background:var(--whi
    Leave empty to test locally: submissions are logged to the console.
    ========================================================= */
 const CONFIG = {
-  surveyEndpoint: '',        // e.g. 'https://formspree.io/f/xxxxxxx'
-  earlyAccessEndpoint: '',   // e.g. 'https://formspree.io/f/yyyyyyy'
+  surveyEndpoint: 'https://formspree.io/f/xyewankl',
+  earlyAccessEndpoint: 'https://formspree.io/f/xzerqjdo',
   privacyUrl: '#'            // link to your privacy policy
 };
 
@@ -1292,5 +1292,330 @@ async function send(endpoint, payload){
   });
 })();
 </script>
+<!-- =========================================================
+     Health Travel · Selector de idioma ES / EN
+     Pegar justo antes de </body>, después del script existente.
+     Idioma inicial: ?lang=es|en en la URL > elección guardada > idioma del navegador.
+     ========================================================= -->
+<style>
+.lang-switch{display:inline-flex;border:1.5px solid var(--line-strong);border-radius:999px;padding:3px;gap:2px;background:var(--paper);flex:none}
+.lang-switch button{border:0;background:transparent;border-radius:999px;padding:6px 11px;font-weight:700;font-size:.82rem;cursor:pointer;color:var(--navy-70);min-height:32px}
+.lang-switch button[aria-pressed="true"]{background:var(--navy);color:#fff}
+.nav-right{display:flex;align-items:center;gap:10px}
+@media(max-width:420px){.nav-inner{gap:8px}.logo{white-space:nowrap;font-size:.98rem;gap:8px}.logo-mark{width:28px;height:28px}.nav-right{gap:6px}.nav-right .btn{padding:8px 11px;font-size:.78rem}.lang-switch button{padding:5px 8px;font-size:.76rem;min-height:30px}}
+@media(max-width:379px){.nav-right .btn{display:none}}
+</style>
+<script>
+(function(){
+  const ES = {
+    "Skip to content":"Saltar al contenido",
+    "The challenge":"El reto",
+    "The idea":"La idea",
+    "How it works":"Cómo funciona",
+    "Who it's for":"Para quién",
+    "Take the survey":"Haz la encuesta",
+    "Concept":"Concepto",
+    "In validation — your input shapes it":"En validación: tu opinión le da forma",
+    "Your health.":"Tu salud.",
+    "Wherever":"Vayas",
+    "you go.":"donde vayas.",
+    "Your medical information, organized and ready when you need it.":"Tu información médica, organizada y lista cuando la necesites.",
+    "A digital health passport designed to help you prepare for your trips, keep your medical information organized and share what matters when you need it.":"Un pasaporte sanitario digital pensado para ayudarte a preparar tus viajes, mantener organizada tu información médica y compartir lo importante cuando lo necesites.",
+    "Help us shape Health Travel":"Ayúdanos a dar forma a Health Travel",
+    "Join the early access list":"Únete a la lista de acceso anticipado",
+    "Survey takes about 3 minutes":"La encuesta dura unos 3 minutos",
+    "Anonymous unless you choose otherwise":"Anónima, salvo que tú decidas lo contrario",
+    "Good morning, Lucía":"Buenos días, Lucía",
+    "Trip checklist":"Checklist del viaje",
+    "Upcoming trip · 12–19 Mar":"Próximo viaje · 12–19 mar",
+    "Preparation":"Preparación",
+    "7 of 9 ready":"7 de 9 listos",
+    "Before you go":"Antes de salir",
+    "Health profile":"Perfil de salud",
+    "Updated 2 days ago":"Actualizado hace 2 días",
+    "Medication list":"Lista de medicación",
+    "3 items · enough for 9 days":"3 medicamentos · para 9 días",
+    "Travel documents":"Documentos de viaje",
+    "Device letter missing":"Falta la carta del dispositivo",
+    "Glucose sensor":"Sensor de glucosa",
+    "Spare sensors packed":"Sensores de repuesto en la maleta",
+    "Trips":"Viajes",
+    "Profile":"Perfil",
+    "Docs":"Docs",
+    "Share":"Compartir",
+    "Prescription added":"Receta añadida",
+    "Insulin · PDF":"Insulina · PDF",
+    "You choose what to share":"Tú eliges qué compartir",
+    "Concept feature":"Función conceptual",
+    "Travelling with health needs takes":"Viajar con necesidades de salud requiere",
+    "extra planning.":"planificación extra.",
+    "Before a trip, there's more to prepare than a suitcase: documents to gather, medication to organize, devices to manage and a plan for the unexpected. Often, that information lives in many different places.":"Antes de un viaje hay más que preparar que la maleta: documentos que reunir, medicación que organizar, dispositivos que gestionar y un plan para los imprevistos. A menudo, esa información está repartida en muchos sitios.",
+    "Report":"Informe",
+    "Prescription":"Receta",
+    "Certificate":"Certificado",
+    "Inbox · 2019":"Bandeja · 2019",
+    "Medical documents":"Documentos médicos",
+    "Reports, prescriptions and certificates are often spread across emails, apps, folders and paper copies.":"Informes, recetas y certificados suelen estar repartidos entre correos, apps, carpetas y copias en papel.",
+    "Medication & treatments":"Medicación y tratamientos",
+    "Medication and supplies need planning: quantities, time zones, storage and the paperwork that goes with them.":"La medicación y el material necesitan planificación: cantidades, husos horarios, conservación y el papeleo que los acompaña.",
+    "2,140 km from home":"A 2.140 km de casa",
+    "Where's my last report…":"¿Dónde está mi último informe…",
+    "Information access":"Acceso a la información",
+    "Away from home, finding the right information and sharing it with the right person isn't always simple.":"Lejos de casa, encontrar la información adecuada y compartirla con la persona adecuada no siempre es sencillo.",
+    "None of this should stop anyone from travelling. It's simply preparation that deserves a better tool.":"Nada de esto debería impedir viajar. Es simplemente una preparación que merece una herramienta mejor.",
+    "Health passport":"Pasaporte sanitario",
+    "Profile 92% complete":"Perfil completo al 92 %",
+    "Add an emergency contact":"Añade un contacto de emergencia",
+    "Conditions":"Condiciones",
+    "Type 1 diabetes":"Diabetes tipo 1",
+    "Asthma (mild)":"Asma (leve)",
+    "Allergies":"Alergias",
+    "Penicillin":"Penicilina",
+    "Latex":"Látex",
+    "Medication":"Medicación",
+    "Insulin (long-acting)":"Insulina (acción prolongada)",
+    "Daily · evening":"Diaria · por la noche",
+    "Insulin (rapid)":"Insulina (rápida)",
+    "With meals":"Con las comidas",
+    "Replaced every 14 days":"Se cambia cada 14 días",
+    "Concept preview · sample data":"Vista conceptual · datos de ejemplo",
+    "One place for your":"Un solo lugar para tu",
+    "health information.":"información de salud.",
+    "Health Travel proposes a portable digital health passport: a single, secure space to bring together your relevant health information and documents, so they're ready before you leave and easy to find while you're away.":"Health Travel propone un pasaporte sanitario digital y portátil: un espacio único y seguro para reunir tu información de salud relevante y tus documentos, para que estén listos antes de salir y sean fáciles de encontrar mientras estás fuera.",
+    "ORGANIZE":"ORGANIZA",
+    "Keep your medical information and documents together.":"Reúne tu información médica y tus documentos.",
+    "ACCESS":"ACCEDE",
+    "Find the information you need when travelling.":"Encuentra lo que necesitas mientras viajas.",
+    "SHARE":"COMPARTE",
+    "Choose what information to share and with whom.":"Elige qué información compartir y con quién.",
+    "How it could work":"Cómo podría funcionar",
+    "Your health information,":"Tu información de salud,",
+    "made easier to manage.":"más fácil de gestionar.",
+    "Three concept screens that show the experience we're exploring. Your feedback will decide what gets built first.":"Tres pantallas conceptuales que muestran la experiencia que estamos explorando. Tu opinión decidirá qué se construye primero.",
+    "Step 1 of 3":"Paso 1 de 3",
+    "Step 2 of 3":"Paso 2 de 3",
+    "Step 3 of 3":"Paso 3 de 3",
+    "Your health profile":"Tu perfil de salud",
+    "Type 1 diabetes, asthma":"Diabetes tipo 1, asma",
+    "3 active":"3 activos",
+    "Penicillin, latex":"Penicilina, látex",
+    "Devices":"Dispositivos",
+    "Glucose sensor, pen":"Sensor de glucosa, pluma",
+    "Emergency contact":"Contacto de emergencia",
+    "Add someone you trust":"Añade a alguien de confianza",
+    "Languages":"Idiomas",
+    "+ Add":"+ Añadir",
+    "Concept preview":"Vista conceptual",
+    "Your Health Profile":"Tu perfil de salud",
+    "Relevant health information, medication, allergies and treatments, kept in one clear profile.":"Información de salud relevante, medicación, alergias y tratamientos, en un perfil claro.",
+    "Your documents":"Tus documentos",
+    "All · 6":"Todos · 6",
+    "Prescriptions":"Recetas",
+    "Reports":"Informes",
+    "Prescription · Insulin":"Receta · Insulina",
+    "PDF · Jan 2026":"PDF · ene 2026",
+    "Medical report":"Informe médico",
+    "Endocrinology · PDF":"Endocrinología · PDF",
+    "Travel letter · devices":"Carta de viaje · dispositivos",
+    "For airport security":"Para el control del aeropuerto",
+    "Vaccination certificate":"Certificado de vacunación",
+    "Image · 2025":"Imagen · 2025",
+    "Insurance card":"Tarjeta del seguro",
+    "Front & back":"Anverso y reverso",
+    "+ Add document":"+ Añadir documento",
+    "Your Medical Documents":"Tus documentos médicos",
+    "Reports, prescriptions and certificates organized in a single space, instead of scattered across inboxes.":"Informes, recetas y certificados organizados en un único espacio, en lugar de dispersos por el correo.",
+    "Share what matters":"Comparte lo importante",
+    "Documents":"Documentos",
+    "Access expires in 24 h · Revoke anytime":"El acceso caduca en 24 h · Revócalo cuando quieras",
+    "Share link":"Compartir enlace",
+    "Share What Matters":"Comparte lo importante",
+    "Select exactly what to share and send it via QR code or link, with permissions you control.":"Selecciona exactamente qué compartir y envíalo por código QR o enlace, con permisos que tú controlas.",
+    "These screens are a concept.":"Estas pantallas son un concepto.",
+    "Health Travel is not available yet: we're validating the idea before building it.":"Health Travel aún no está disponible: estamos validando la idea antes de construirla.",
+    "Designed for":"Pensado para",
+    "different health needs.":"distintas necesidades de salud.",
+    "Whether you're planning a weekend away or a long trip abroad, for yourself or for someone you care for.":"Tanto si planeas una escapada de fin de semana como un viaje largo al extranjero, para ti o para alguien a quien cuidas.",
+    "People living with chronic conditions":"Personas con enfermedades crónicas",
+    "Keep your history, treatments and key reports at hand wherever you are.":"Ten a mano tu historial, tus tratamientos y tus informes clave estés donde estés.",
+    "Travellers with ongoing medication":"Viajeros con medicación habitual",
+    "Plan doses and supplies, and carry the prescriptions that go with them.":"Planifica dosis y existencias, y lleva las recetas que las acompañan.",
+    "People travelling with medical devices":"Personas que viajan con dispositivos médicos",
+    "Insulin pumps, sensors and other devices, with the documentation to explain them.":"Bombas de insulina, sensores y otros dispositivos, con la documentación para explicarlos.",
+    "Families and caregivers":"Familias y cuidadores",
+    "Organize trips for someone you care for, with their information ready to share.":"Organiza viajes para alguien a quien cuidas, con su información lista para compartir.",
+    "Help us build it":"Ayúdanos a construirlo",
+    "Your experience":"Tu experiencia",
+    "shapes":"da forma a",
+    "We're validating this idea with the people it's meant for. Tell us how you prepare for trips today and what would actually help.":"Estamos validando esta idea con las personas a las que va dirigida. Cuéntanos cómo preparas hoy tus viajes y qué te ayudaría de verdad.",
+    "About 3 minutes, 4 short steps":"Unos 3 minutos, 4 pasos cortos",
+    "No medical details required. Anonymous by default.":"No pedimos datos médicos. Anónima por defecto.",
+    "Every answer is read by the team behind the project":"El equipo del proyecto lee todas las respuestas",
+    "Which of these describes you?":"¿Cuál de estas opciones te describe?",
+    "Select all that apply.":"Marca todas las que correspondan.",
+    "I live with a chronic condition":"Tengo una enfermedad crónica",
+    "I take ongoing medication":"Tomo medicación de forma habitual",
+    "I travel with a medical device":"Viajo con un dispositivo médico",
+    "I follow a specific treatment":"Sigo un tratamiento específico",
+    "I organize trips for someone else":"Organizo viajes para otra persona",
+    "None of these / other":"Ninguna / otra",
+    "How often do you travel abroad?":"¿Con qué frecuencia viajas al extranjero?",
+    "Once a year or less":"Una vez al año o menos",
+    "2–3 times a year":"2–3 veces al año",
+    "4 or more times a year":"4 o más veces al año",
+    "I'm planning my first trip":"Estoy planeando mi primer viaje",
+    "What's hardest about preparing a trip today?":"¿Qué es lo más difícil al preparar un viaje hoy?",
+    "Pick up to three.":"Elige hasta tres.",
+    "Gathering reports, prescriptions and certificates":"Reunir informes, recetas y certificados",
+    "Planning medication quantities and timing":"Planificar cantidades y horarios de la medicación",
+    "Explaining devices or supplies at security":"Explicar dispositivos o material en el control de seguridad",
+    "Communicating health info in another language":"Comunicar información de salud en otro idioma",
+    "Finding information quickly while away":"Encontrar información rápido estando fuera",
+    "Sharing information safely with a professional":"Compartir información de forma segura con un profesional",
+    "Where is your health information today?":"¿Dónde guardas hoy tu información de salud?",
+    "Paper copies":"Copias en papel",
+    "Email attachments":"Adjuntos de correo",
+    "Photos on my phone":"Fotos en el móvil",
+    "Health system or clinic apps":"Apps del sistema de salud o de la clínica",
+    "Cloud folders":"Carpetas en la nube",
+    "Mostly in my head":"Sobre todo, en mi cabeza",
+    "How useful would a digital health passport be for you?":"¿Qué utilidad tendría para ti un pasaporte sanitario digital?",
+    "Not useful":"Nada útil",
+    "Very useful":"Muy útil",
+    "Which feature matters most to you?":"¿Qué función te importa más?",
+    "A clear health profile (conditions, medication, allergies)":"Un perfil de salud claro (condiciones, medicación, alergias)",
+    "All my medical documents in one place":"Todos mis documentos médicos en un solo lugar",
+    "Sharing selected information by QR or link":"Compartir información seleccionada por QR o enlace",
+    "A pre-trip checklist":"Una checklist antes del viaje",
+    "What would make you hesitate to use it?":"¿Qué te haría dudar a la hora de usarlo?",
+    "Privacy and data security":"Privacidad y seguridad de los datos",
+    "Time to set it up":"El tiempo de configuración",
+    "Whether professionals would accept it":"Si los profesionales lo aceptarían",
+    "Access without internet":"Acceso sin internet",
+    "Cost":"El coste",
+    "Nothing, I'd try it":"Nada, lo probaría",
+    "Anything else we should know?":"¿Algo más que debamos saber?",
+    "(optional)":"(opcional)",
+    "Want to help test the first version?":"¿Quieres ayudar a probar la primera versión?",
+    "I agree that Health Travel may contact me about early tests of the product. I can unsubscribe at any time.":"Acepto que Health Travel me contacte para pruebas tempranas del producto. Puedo darme de baja en cualquier momento.",
+    "Please accept the consent box to leave your email, or clear the field.":"Acepta la casilla de consentimiento para dejar tu correo, o vacía el campo.",
+    "Please answer at least one question to continue.":"Responde al menos una pregunta para continuar.",
+    "← Back":"← Atrás",
+    "Continue":"Continuar",
+    "Send my answers":"Enviar mis respuestas",
+    "Sending…":"Enviando…",
+    "Something went wrong. Please try again in a moment.":"Algo ha fallado. Vuelve a intentarlo en un momento.",
+    "Thank you for helping us.":"Gracias por ayudarnos.",
+    "Your answers help us decide what Health Travel should become. Want to follow the project as it grows?":"Tus respuestas nos ayudan a decidir en qué debe convertirse Health Travel. ¿Quieres seguir el proyecto mientras crece?",
+    "Early access":"Acceso anticipado",
+    "Be part of the":"Forma parte de las",
+    "first tests.":"primeras pruebas.",
+    "Join a small community of travellers who'll try early prototypes, share honest feedback and get updates as the project evolves. No spam, no commitment.":"Únete a una pequeña comunidad de viajeros que probarán los primeros prototipos, darán su opinión sincera y recibirán novedades del proyecto. Sin spam y sin compromiso.",
+    "First name":"Nombre",
+    "Email":"Correo electrónico",
+    "I'm interested as…":"Me interesa como…",
+    "A traveller with health needs":"Viajero con necesidades de salud",
+    "A family member or caregiver":"Familiar o cuidador",
+    "A health professional":"Profesional sanitario",
+    "Other":"Otro",
+    "I agree to receive updates and invitations to test Health Travel. I can unsubscribe at any time.":"Acepto recibir novedades e invitaciones para probar Health Travel. Puedo darme de baja en cualquier momento.",
+    "Please enter a valid email and accept the consent box.":"Introduce un correo válido y acepta la casilla de consentimiento.",
+    "Joining…":"Apuntándote…",
+    "You're on the list.":"Ya estás en la lista.",
+    "We'll be in touch when the first prototype is ready to test.":"Te escribiremos cuando el primer prototipo esté listo para probar.",
+    "A digital health passport concept for people who travel with health needs. Currently in the validation phase.":"Concepto de pasaporte sanitario digital para personas que viajan con necesidades de salud. Actualmente en fase de validación.",
+    "Project":"Proyecto",
+    "Contact":"Contacto",
+    "Privacy policy":"Política de privacidad",
+    "Health Travel is a concept under development. It is not a medical service and does not provide medical advice.":"Health Travel es un concepto en desarrollo. No es un servicio médico y no ofrece consejo médico.",
+    // atributos
+    "Health Travel home":"Inicio de Health Travel",
+    "Main":"Principal",
+    "Concept preview of the Health Travel app on a phone, during trip preparation":"Vista conceptual de la app Health Travel en un móvil, durante la preparación de un viaje",
+    "Concept preview of the digital health profile":"Vista conceptual del perfil de salud digital",
+    "Concept screen: health profile":"Pantalla conceptual: perfil de salud",
+    "Concept screen: medical documents":"Pantalla conceptual: documentos médicos",
+    "Concept screen: share selected information by QR or link":"Pantalla conceptual: compartir información seleccionada por QR o enlace",
+    "A situation you've faced, a tool you use, an idea…":"Una situación que hayas vivido, una herramienta que uses, una idea…",
+    "you@example.com":"tu@correo.com",
+    "Your first name":"Tu nombre"
+  };
+  const META_ES = {
+    title:"Health Travel — Tu salud, vayas donde vayas.",
+    description:"Health Travel es un concepto de pasaporte sanitario digital para organizar tu información médica y tus documentos antes de viajar. Ayúdanos a darle forma."
+  };
+  const EN = {}; for (const k in ES) EN[ES[k]] = k;
+  const STEP_EN = /^Step (\d+) of (\d+)$/, STEP_ES = /^Paso (\d+) de (\d+)$/;
+  const ATTRS = ["placeholder","aria-label","title","alt"];
+  const metaDesc = document.querySelector('meta[name="description"]');
+  const ORIG = { title: document.title, description: metaDesc ? metaDesc.content : "" };
+  let lang = "en", busy = false;
+
+  function tr(raw){
+    const t = raw.replace(/\s+/g," ").trim();
+    if (!t) return null;
+    let out = null;
+    if (lang === "es"){
+      if (ES[t]) out = ES[t];
+      else { const m = t.match(STEP_EN); if (m) out = `Paso ${m[1]} de ${m[2]}`; }
+    } else {
+      if (EN[t]) out = EN[t];
+      else { const m = t.match(STEP_ES); if (m) out = `Step ${m[1]} of ${m[2]}`; }
+    }
+    if (out == null || out === t) return null;
+    const lead = raw.match(/^\s*/)[0], trail = raw.match(/\s*$/)[0];
+    return lead + out + trail;
+  }
+  function skip(el){ return !el || el.closest("script,style,svg,.lang-switch"); }
+  function walk(root){
+    if (root.nodeType === 3){ if (!skip(root.parentElement)){ const v = tr(root.nodeValue); if (v != null) root.nodeValue = v; } return; }
+    if (root.nodeType !== 1 || skip(root)) return;
+    const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    let n; while ((n = w.nextNode())){ if (!skip(n.parentElement)){ const v = tr(n.nodeValue); if (v != null) n.nodeValue = v; } }
+    const els = [root, ...root.querySelectorAll("*")];
+    for (const el of els){ if (skip(el)) continue; for (const a of ATTRS){ const v = el.getAttribute(a); if (v){ const t = tr(v); if (t != null) el.setAttribute(a, t); } } }
+  }
+  function apply(l){
+    lang = l === "es" ? "es" : "en";
+    busy = true;
+    document.documentElement.lang = lang;
+    walk(document.body);
+    document.title = lang === "es" ? META_ES.title : ORIG.title;
+    if (metaDesc) metaDesc.content = lang === "es" ? META_ES.description : ORIG.description;
+    document.querySelectorAll(".lang-switch button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+    try { localStorage.setItem("ht-lang", lang); } catch(e){}
+    busy = false;
+  }
+  // Textos que el script cambia después (pasos de la encuesta, botones, errores)
+  new MutationObserver(muts => {
+    if (busy || lang === "en") return;
+    busy = true;
+    for (const m of muts){
+      if (m.type === "characterData") walk(m.target);
+      else m.addedNodes.forEach(walk);
+    }
+    busy = false;
+  }).observe(document.body, {subtree:true, childList:true, characterData:true});
+
+  // Selector en la barra de navegación
+  const inner = document.querySelector(".nav-inner");
+  if (inner){
+    const sw = document.createElement("div");
+    sw.className = "lang-switch"; sw.setAttribute("role","group"); sw.setAttribute("aria-label","Idioma / Language");
+    sw.innerHTML = '<button type="button" data-lang="es" lang="es" aria-pressed="false">ES</button><button type="button" data-lang="en" lang="en" aria-pressed="false">EN</button>';
+    sw.addEventListener("click", e => { const b = e.target.closest("button[data-lang]"); if (b){ apply(b.dataset.lang); try { const u = new URL(location.href); u.searchParams.set("lang", lang); history.replaceState(null, "", u); } catch(err){} } });
+    const last = inner.lastElementChild;
+    if (last && last.tagName === "A"){ const wrap = document.createElement("div"); wrap.className = "nav-right"; inner.insertBefore(wrap, last); wrap.append(sw, last); }
+    else inner.appendChild(sw);
+  }
+
+  // Idioma inicial
+  let start = new URLSearchParams(location.search).get("lang");
+  if (start !== "es" && start !== "en"){ try { start = localStorage.getItem("ht-lang"); } catch(e){ start = null; } }
+  if (start !== "es" && start !== "en") start = /^es\b/i.test(navigator.language || "") ? "es" : "en";
+  apply(start);
+})();
+</script>
+
 </body>
 </html>
